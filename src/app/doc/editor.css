@@ -1,0 +1,271 @@
+.ql-toolbar.ql-snow:not(#custom-toolbar-head) {
+    display: none !important;
+}
+
+.ql-container.ql-snow {
+    border: none !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.ql-editor {
+    padding: 2.5cm 3cm !important;
+    /* Standard Manuscript Margins */
+    min-height: 297mm;
+    height: auto !important;
+    /* Use 'clip' instead of 'hidden' — clips overflow the same way but does NOT
+       create a scroll container, so wheel/touch events properly bubble up to the
+       parent scroll area. This is the key fix for scrollability. */
+    overflow: clip !important;
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    background: transparent !important;
+    box-shadow: none;
+}
+
+
+/* Ensure empty editor still shows page height */
+.ql-editor.ql-blank::before {
+    margin-top: 2.5cm;
+    margin-left: 3cm;
+    color: #a19f9d;
+    font-style: italic;
+}
+
+
+#custom-toolbar-head {
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    border: none !important;
+    color: #444 !important;
+    padding: 0 4px !important;
+}
+
+#custom-toolbar-head .ql-formats {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 4px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+#custom-toolbar-head>button,
+#custom-toolbar-head .ql-formats button {
+    color: #444 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+}
+
+#custom-toolbar-head .ql-picker-label {
+    color: #444 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    width: auto !important;
+    min-width: 28px !important;
+}
+
+/* Reset for custom dropdown buttons */
+#custom-toolbar-head .absolute button {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 40px !important;
+    justify-content: flex-start !important;
+    float: none !important;
+    background: transparent !important;
+    padding: 8px 16px !important;
+    color: #e1e1e1 !important;
+}
+
+#custom-toolbar-head .absolute button:hover {
+    background: #333 !important;
+}
+
+#custom-toolbar-head>button:hover,
+#custom-toolbar-head .ql-formats button:hover,
+#custom-toolbar-head .ql-active,
+#custom-toolbar-head .ql-picker-label:hover {
+    background: #e1dfdd !important;
+    border-radius: 4px;
+    color: #2b579a !important;
+}
+
+#custom-toolbar-head .ql-picker {
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    color: #444 !important;
+    height: 28px !important;
+}
+
+#custom-toolbar-head .ql-picker-label {
+    padding: 0 8px !important;
+    border: 1px solid transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    color: #444 !important;
+}
+
+#custom-toolbar-head .ql-font .ql-picker-label {
+    width: 140px !important;
+    justify-content: space-between !important;
+}
+
+#custom-toolbar-head .ql-picker-label svg {
+    position: relative !important;
+    right: 0 !important;
+    top: 0 !important;
+    margin-left: 4px !important;
+    width: 12px !important;
+    height: 12px !important;
+}
+
+#custom-toolbar-head .ql-picker-label:hover {
+    background: #e1dfdd !important;
+    border-radius: 4px;
+}
+
+#custom-toolbar-head .ql-stroke {
+    stroke: #444 !important;
+    stroke-width: 1.5px !important;
+}
+
+#custom-toolbar-head .ql-fill {
+    fill: #444 !important;
+}
+
+#custom-toolbar-head button svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+#custom-toolbar-head .ql-active .ql-stroke {
+    stroke: #2b579a !important;
+}
+
+#custom-toolbar-head .ql-active .ql-fill {
+    fill: #2b579a !important;
+}
+
+#custom-toolbar-head .lucide {
+    color: currentColor !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-align .ql-picker-label {
+    padding: 0 4px !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-align .ql-picker-label svg {
+    width: 14px !important;
+    height: 14px !important;
+}
+
+/* Style pickers labels */
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-label::before {
+    content: 'Normal text' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-item[data-value="1"]::before {
+    content: 'Heading 1' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-item[data-value="2"]::before {
+    content: 'Heading 2' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-item[data-value="3"]::before {
+    content: 'Heading 3' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-item:not([data-value])::before {
+    content: 'Normal text' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-font .ql-picker-label::before {
+    content: 'Sans Serif' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-font .ql-picker-item[data-value="serif"]::before {
+    content: 'Serif' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-font .ql-picker-item[data-value="monospace"]::before {
+    content: 'Monospace' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-font .ql-picker-item:not([data-value])::before {
+    content: 'Sans Serif' !important;
+}
+
+/* Update label when selection changes */
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-label[data-value="1"]::before {
+    content: 'Heading 1' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-label[data-value="2"]::before {
+    content: 'Heading 2' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-header .ql-picker-label[data-value="3"]::before {
+    content: 'Heading 3' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-font .ql-picker-label[data-value="serif"]::before {
+    content: 'Serif' !important;
+}
+
+#custom-toolbar-head .ql-picker.ql-font .ql-picker-label[data-value="monospace"]::before {
+    content: 'Monospace' !important;
+}
+
+/* Style the dropdown menu itself */
+#custom-toolbar-head .ql-picker-options {
+    background: #1f1f1f !important;
+    border: 1px solid #333 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    padding: 4px !important;
+    z-index: 2000 !important;
+}
+
+#custom-toolbar-head .ql-picker-item {
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    font-size: 0.75rem !important;
+}
+
+#custom-toolbar-head .ql-picker-item:hover {
+    background: #e1dfdd !important;
+    color: #2b579a !important;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.pattern-dots {
+    background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+    background-size: 16px 16px;
+}
