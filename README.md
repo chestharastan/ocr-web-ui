@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# VisionText: Khmer OCR web app (frontend)
 
-## Getting Started
+Next.js frontend for the Khmer OCR system. Drag in a photo or scan of a Khmer document, see the detected text, fix it in a rich-text editor, and download it as a Word file.
 
-First, run the development server:
+Backend: [ocr-web-api](https://github.com/chestharastan/ocr-web-api) (FastAPI + PaddleOCR).
+
+<!-- Add a screenshot or GIF here: upload → result → editor -->
+<!-- ![VisionText demo](public/demo.gif) -->
+
+## Features
+
+- **Upload:** drag-and-drop or click to pick an image
+- **Result view:** original image next to the image with detected text boxes
+- **Editor (`/doc`):** edit the recognised text in a Word-style editor (React Quill), then download the `.docx`
+- **History (`/history`):** reopen, edit or delete past documents
+
+## Tech
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS · Framer Motion · React Quill · Axios · Lucide icons
+
+## Run locally
+
+Start the backend first (see [ocr-web-api](https://github.com/chestharastan/ocr-web-api)), so the API is at `http://127.0.0.1:8000`.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The API address is set as `API_BASE` at the top of `src/app/page.tsx`, `src/app/history/page.tsx` and `src/app/doc/page.tsx`. Change it there if your backend runs somewhere else.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/
+├── page.tsx           # upload + OCR result
+├── doc/page.tsx       # rich-text editor + .docx download
+├── doc/[id]/page.tsx  # open a saved document
+├── history/page.tsx   # past documents
+└── components/        # TopRibbon, Sidebar, EditorCanvas, EditorFooter
+```
